@@ -404,12 +404,6 @@ $d_{50}$, with early defined as $d\le d_{50}$.
 - Final decision memo (`outputs/decision_memo.md`)
 - Self-contained results dashboard (`dashboard.html`) — open directly in a browser, no server or internet required
 
-### Dashboard preview
-
-![Orion Shop checkout A/B test dashboard](outputs/dashboard_preview.png)
-
-*A static snapshot of `dashboard.html`; open the HTML file for the interactive version.*
-
 ## 8. How to Reproduce
 
 ```bash
