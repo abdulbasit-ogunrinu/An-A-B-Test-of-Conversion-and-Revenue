@@ -407,6 +407,7 @@ $d_{50}$, with early defined as $d\le d_{50}$.
 ## 8. How to Reproduce
 
 ```bash
+pip install -r requirements.txt  # Python 3.14, pinned dependency versions
 python checkout_ab_analysis.py   # analysis + figures + outputs
 python build_dashboard.py        # rebuilds dashboard.html from the outputs
 ```
