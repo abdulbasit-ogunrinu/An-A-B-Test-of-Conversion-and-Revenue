@@ -82,7 +82,7 @@ All formulas below are implemented in `checkout_ab_analysis.py`. The dashboard
 
 | Symbol | Meaning |
 |---|---|
-| $v\in\{A,B\}$ | Experiment arm: A = control, B = treatment |
+| $v\in\lbrace A,B\rbrace$ | Experiment arm: A = control, B = treatment |
 | $n_v$ | Assigned users in arm $v$ |
 | $x_v$ | Purchasing users in arm $v$ |
 | $o_v$ | Orders (sessions with `purchased = 1`) in arm $v$ |
@@ -220,11 +220,11 @@ z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^2}{4n^2}}
 The observed revenue difference is $\Delta_{\text{RPV}}=\text{RPV}_B-\text{RPV}_A$.
 Its sampling distribution is approximated with a percentile bootstrap:
 
-1. For $b=1,\dots,R$ with $R=20{,}000$, draw $r^{\ast}_{A,b}$ of size $n_A$ from arm A
-   **with replacement** and $r^{\ast}_{B,b}$ of size $n_B$ from arm B **with replacement**.
-2. Compute $\Delta^{\ast}_b=\bar r^{\ast}_{B,b}-\bar r^{\ast}_{A,b}$.
+1. For $b=1,\dots,R$ with $R=20{,}000$, draw $r_{A,b}^{\mathrm{boot}}$ of size $n_A$ from arm A
+   **with replacement** and $r_{B,b}^{\mathrm{boot}}$ of size $n_B$ from arm B **with replacement**.
+2. Compute $\Delta_b^{\mathrm{boot}}=\bar r_{B,b}^{\mathrm{boot}}-\bar r_{A,b}^{\mathrm{boot}}$.
 3. The 95% bootstrap CI is
-   $\left[Q_{0.025}(\Delta^{\ast}),\;Q_{0.975}(\Delta^{\ast})\right]$,
+   $\left[Q_{0.025}(\Delta^{\mathrm{boot}}),\quad Q_{0.975}(\Delta^{\mathrm{boot}})\right]$,
    where $Q_q$ is the empirical $q$-quantile across the $R$ resamples.
 4. The same resamples give per-arm percentile intervals for
    $\text{RPV}_A$ and $\text{RPV}_B$.
