@@ -404,6 +404,12 @@ $d_{50}$, with early defined as $d\le d_{50}$.
 - Final decision memo (`outputs/decision_memo.md`)
 - Self-contained results dashboard (`dashboard.html`) — open directly in a browser, no server or internet required
 
+### Dashboard preview
+
+![Orion Shop checkout A/B test dashboard](outputs/dashboard_preview.png)
+
+*A static snapshot of `dashboard.html`; open the HTML file for the interactive version.*
+
 ## 8. How to Reproduce
 
 ```bash
@@ -433,3 +439,12 @@ RNG seed (2025), so the reported intervals are reproducible.
 2. **Was revenue per visitor preserved?** **Yes** — it *improved* (+\$0.90/user), non-inferiority formally satisfied.
 3. **Which segments benefited most?** Paid search, email, and tablet cohorts.
 4. **Should the business implement?** **Yes** — proceed with rollout of the new one-page checkout, with post-launch monitoring of revenue per visitor and AOV.
+
+## License
+
+The code, analysis, and write-up in this repository are released under the
+[MIT License](LICENSE).
+
+The **Orion Shop Experiments** dataset is published by [OrionStats](https://www.orionstats.com/datasets/shop/)
+and remains subject to their terms of use. It is included here so the analysis can be
+reproduced exactly; it is not covered by the MIT License.
