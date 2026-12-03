@@ -11,6 +11,8 @@ one-page checkout (variant **B**) against the existing checkout (variant **A**).
 > project team. The methodology, hypotheses, and statistical rigor were applied to the
 > published data.
 
+**[Open the interactive dashboard →](https://abdulbasit-ogunrinu.github.io/An-A-B-Test-of-Conversion-and-Revenue/dashboard.html)**
+
 ---
 
 ## Table of Contents
@@ -402,7 +404,7 @@ $d_{50}$, with early defined as $d\le d_{50}$.
 - Time-trend / novelty analysis
 - Statistical visualizations (`figures/`)
 - Final decision memo (`outputs/decision_memo.md`)
-- Self-contained results dashboard (`dashboard.html`) — open directly in a browser, no server or internet required
+- Self-contained results dashboard (`dashboard.html`) — [view it live](https://abdulbasit-ogunrinu.github.io/An-A-B-Test-of-Conversion-and-Revenue/dashboard.html), or open the file directly in a browser with no server or internet required
 
 ## 8. How to Reproduce
 
