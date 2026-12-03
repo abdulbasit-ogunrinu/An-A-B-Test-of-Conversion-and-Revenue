@@ -220,26 +220,16 @@ z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^2}{4n^2}}
 The observed revenue difference is $\Delta_{\text{RPV}}=\text{RPV}_B-\text{RPV}_A$.
 Its sampling distribution is approximated with a percentile bootstrap:
 
-1. For $b=1,\dots,R$ with $R=20{,}000$, draw
-   $r^*_{A,b}$ of size $n_A$ from arm A **with replacement** and
-   $r^*_{B,b}$ of size $n_B$ from arm B **with replacement**.
-2. Compute
-
-   ```math
-   \Delta^*_b=\bar r^*_{B,b}-\bar r^*_{A,b}.
-   ```
-
+1. For $b=1,\dots,R$ with $R=20{,}000$, draw $r^{\ast}_{A,b}$ of size $n_A$ from arm A
+   **with replacement** and $r^{\ast}_{B,b}$ of size $n_B$ from arm B **with replacement**.
+2. Compute $\Delta^{\ast}_b=\bar r^{\ast}_{B,b}-\bar r^{\ast}_{A,b}$.
 3. The 95% bootstrap CI is
-
-   ```math
-   \left[Q_{0.025}(\Delta^*),\;Q_{0.975}(\Delta^*)\right],
-   ```
-
+   $\left[Q_{0.025}(\Delta^{\ast}),\;Q_{0.975}(\Delta^{\ast})\right]$,
    where $Q_q$ is the empirical $q$-quantile across the $R$ resamples.
 4. The same resamples give per-arm percentile intervals for
    $\text{RPV}_A$ and $\text{RPV}_B$.
 
-The non-inferiority margin is $5\%$ of the observed control RPV:
+The non-inferiority margin is 5% of the observed control RPV:
 
 ```math
 \delta=0.05\,\text{RPV}_A.
@@ -253,11 +243,12 @@ H_0:\;\mu_B-\mu_A\le -\delta
 H_1:\;\mu_B-\mu_A>-\delta,
 ```
 
-where $\mu_v$ is the mean revenue per user. Non-inferiority is concluded when
-the **lower** bound of the 95% CI for $\Delta_{\text{RPV}}$ exceeds $-\delta$:
+where $\mu_v$ is the mean revenue per user. Let $L(\Delta_{\text{RPV}})$ be the lower
+bound of the 95% confidence interval. Non-inferiority is concluded when the lower
+bound exceeds $-\delta$:
 
 ```math
-L_{95\%}(\Delta_{\text{RPV}}) > -\delta.
+L(\Delta_{\text{RPV}}) > -\delta.
 ```
 
 ### 5.5 Sample ratio mismatch (SRM)
@@ -283,7 +274,7 @@ flagged at $\alpha=0.05$.
 
 Let $p_0=p_A$ be the observed baseline conversion and
 $p_1=p_0(1+m)$ with $m=0.10$ (a +10% relative MDE). The required sample
-per arm for $1-\beta=80\%$ power at two-sided $\alpha=0.05$ is
+per arm for 80% power ($1-\beta=0.80$) at two-sided $\alpha=0.05$ is
 
 ```math
 n_{\text{req}}
@@ -340,7 +331,7 @@ and its relative size is
 The script evaluates these at $n=n_B$ (the realised treatment sample) and
 compares $n_{\text{req}}$ with the realised per-arm sample. The detectable-effect
 expression is the standard closed-form normal approximation, with $\bar p$
-evaluated at the $+10\%$ alternative; it closely approximates the exact power
+evaluated at the +10% alternative; it closely approximates the exact power
 inversion.
 
 ### 5.7 Segment and time-trend analysis
@@ -372,7 +363,7 @@ $d_{50}$, with early defined as $d\le d_{50}$.
 - **Conversion:** one-sided test at $\alpha=0.05$ for $H_1:p_B>p_A$;
   the two-sided p-value is reported as well.
 - **Revenue:** non-inferiority is declared when
-  $L_{95\%}(\Delta_{\text{RPV}})>-\delta$.
+  $L(\Delta_{\text{RPV}})>-\delta$.
 - **Rollout recommendation:** both conditions must hold — a statistically
   significant conversion improvement and revenue non-inferiority — with
   post-launch monitoring.
