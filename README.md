@@ -111,38 +111,38 @@ All formulas below are implemented in `checkout_ab_analysis.py`. The dashboard
 
 **Purchase conversion rate**
 
-$$
+```math
 p_A=\frac{x_A}{n_A},\qquad p_B=\frac{x_B}{n_B}.
-$$
+```
 
 **Absolute and relative lift**
 
-$$
+```math
 \Delta_{\text{abs}}=p_B-p_A,\qquad
 \Delta_{\text{rel}}=\frac{p_B}{p_A}-1.
-$$
+```
 
 **Revenue per visitor (RPV)**
 
-$$
+```math
 \text{RPV}_A=\frac{1}{n_A}\sum_{i\in A} r_i,\qquad
 \text{RPV}_B=\frac{1}{n_B}\sum_{i\in B} r_i,
-$$
+```
 
-$$
+```math
 \Delta_{\text{RPV}}=\text{RPV}_B-\text{RPV}_A.
-$$
+```
 
 **Average order value (AOV)**
 
 An order is a session with `purchased = 1`; a repeat buyer therefore contributes
 one order per purchase session. With $o_v$ orders in arm $v$,
 
-$$
+```math
 \text{AOV}_A=\frac{\sum_{i\in A} r_i}{o_A},
 \qquad
 \text{AOV}_B=\frac{\sum_{i\in B} r_i}{o_B}.
-$$
+```
 
 Because some users order more than once, $\text{AOV}_v \ne \text{RPV}_v/p_v$
 in general; $\text{RPV}_v/p_v$ is revenue per *purchasing user*, not revenue
@@ -154,58 +154,58 @@ Let $S_v$ be the set of users in arm $v$ with at least one session where
 `started_checkout = 1`, and $P_v$ the set of purchasing users. Because every
 purchasing user started checkout in this dataset ($P_v\subseteq S_v$),
 
-$$
+```math
 \text{CC}_v=\frac{|S_v\cap P_v|}{|S_v|}=\frac{|P_v|}{|S_v|}.
-$$
+```
 
 ### 5.3 Conversion test
 
 Hypotheses:
 
-$$
+```math
 H_0:\;p_B=p_A
 \qquad\text{vs.}\qquad
 H_1:\;p_B>p_A.
-$$
+```
 
 Pooled standard error and test statistic:
 
-$$
+```math
 \bar p=\frac{x_A+x_B}{n_A+n_B},\qquad
 \mathrm{SE}_{\text{pool}}
 =\sqrt{\bar p\,(1-\bar p)\left(\frac{1}{n_A}+\frac{1}{n_B}\right)},
-$$
+```
 
-$$
+```math
 z=\frac{p_B-p_A}{\mathrm{SE}_{\text{pool}}}.
-$$
+```
 
 Two-sided and one-sided p-values:
 
-$$
+```math
 p_{\text{two}}=2\left(1-\Phi(|z|)\right),
 \qquad
 p_{\text{one}}=\Phi(-z).
-$$
+```
 
 The 95% confidence interval for the difference uses the **unpooled** standard
 error (the pooled version is used only for the hypothesis test):
 
-$$
+```math
 \mathrm{SE}_{\text{unpool}}
 =\sqrt{\frac{p_A(1-p_A)}{n_A}+\frac{p_B(1-p_B)}{n_B}},
-$$
+```
 
-$$
+```math
 \Delta_{\text{abs}}
 \;\pm\;
 z_{1-\alpha/2}\,\mathrm{SE}_{\text{unpool}}.
-$$
+```
 
 Single-arm intervals use the Wilson score interval with $z=z_{1-\alpha/2}$
 and $\hat p=x/n$:
 
-$$
+```math
 \frac{
 \hat p+\dfrac{z^2}{2n}
 \;\pm\;
@@ -213,7 +213,7 @@ z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^2}{4n^2}}
 }{
 1+\dfrac{z^2}{n}
 }.
-$$
+```
 
 ### 5.4 Revenue guardrail and bootstrap
 
@@ -224,53 +224,57 @@ Its sampling distribution is approximated with a percentile bootstrap:
    $r^*_{A,b}$ of size $n_A$ from arm A **with replacement** and
    $r^*_{B,b}$ of size $n_B$ from arm B **with replacement**.
 2. Compute
-   $$
+
+   ```math
    \Delta^*_b=\bar r^*_{B,b}-\bar r^*_{A,b}.
-   $$
+   ```
+
 3. The 95% bootstrap CI is
-   $$
+
+   ```math
    \left[Q_{0.025}(\Delta^*),\;Q_{0.975}(\Delta^*)\right],
-   $$
+   ```
+
    where $Q_q$ is the empirical $q$-quantile across the $R$ resamples.
 4. The same resamples give per-arm percentile intervals for
    $\text{RPV}_A$ and $\text{RPV}_B$.
 
 The non-inferiority margin is $5\%$ of the observed control RPV:
 
-$$
+```math
 \delta=0.05\,\text{RPV}_A.
-$$
+```
 
 Hypotheses (non-inferiority):
 
-$$
+```math
 H_0:\;\mu_B-\mu_A\le -\delta
 \qquad\text{vs.}\qquad
 H_1:\;\mu_B-\mu_A>-\delta,
-$$
+```
 
 where $\mu_v$ is the mean revenue per user. Non-inferiority is concluded when
 the **lower** bound of the 95% CI for $\Delta_{\text{RPV}}$ exceeds $-\delta$:
 
-$$
+```math
 L_{95\%}(\Delta_{\text{RPV}}) > -\delta.
-$$
+```
 
 ### 5.5 Sample ratio mismatch (SRM)
 
 With equal expected allocation,
 
-$$
+```math
 E=\frac{n_A+n_B}{2},
 \qquad
 \chi^2=\frac{(n_A-E)^2}{E}+\frac{(n_B-E)^2}{E}.
-$$
+```
 
 Under $H_0$ (no assignment imbalance), $\chi^2\sim\chi^2_1$, so
 
-$$
+```math
 p_{\text{SRM}}=1-F_{\chi^2_1}\!\left(\chi^2\right).
-$$
+```
 
 The analysis reports the $\chi^2$ statistic and p-value; no imbalance is
 flagged at $\alpha=0.05$.
@@ -281,7 +285,7 @@ Let $p_0=p_A$ be the observed baseline conversion and
 $p_1=p_0(1+m)$ with $m=0.10$ (a +10% relative MDE). The required sample
 per arm for $1-\beta=80\%$ power at two-sided $\alpha=0.05$ is
 
-$$
+```math
 n_{\text{req}}
 =
 \frac{
@@ -290,16 +294,16 @@ n_{\text{req}}
 }{
 (p_1-p_0)^2
 }.
-$$
+```
 
 With $n$ users per arm, the achieved power at the MDE is
 
-$$
+```math
 \mathrm{SE}_{\text{MDE}}
 =\sqrt{\frac{p_0(1-p_0)}{n}+\frac{p_1(1-p_1)}{n}},
-$$
+```
 
-$$
+```math
 \text{Power}
 =
 \Phi\!\left(
@@ -311,11 +315,11 @@ $$
 -\frac{p_1-p_0}{\mathrm{SE}_{\text{MDE}}}
 -z_{1-\alpha/2}
 \right).
-$$
+```
 
 The detectable absolute difference at $1-\beta$ power is
 
-$$
+```math
 \Delta_{\text{detect}}
 =
 \left(z_{1-\alpha/2}+z_{1-\beta}\right)
@@ -324,14 +328,14 @@ $$
 },
 \qquad
 \bar p=\frac{p_0+p_1}{2},
-$$
+```
 
 and its relative size is
 
-$$
+```math
 \Delta_{\text{detect,rel}}
 =\frac{\Delta_{\text{detect}}}{p_0}.
-$$
+```
 
 The script evaluates these at $n=n_B$ (the realised treatment sample) and
 compares $n_{\text{req}}$ with the realised per-arm sample. The detectable-effect
@@ -343,11 +347,11 @@ inversion.
 
 **Segments.** For each segment $s$ (device or traffic source) and arm $v$,
 
-$$
+```math
 p_{v,s}=\frac{x_{v,s}}{n_{v,s}},
 \qquad
 \Delta_{\text{rel},s}=\frac{p_{B,s}}{p_{A,s}}-1.
-$$
+```
 
 Device and traffic source are attributed from each user's first session.
 Segment results are descriptive; no multiplicity adjustment is applied, so
@@ -356,9 +360,9 @@ individual segment comparisons should not be read as confirmatory tests.
 **Daily trend.** With $x_{v,d}$ purchasing users and $n_{v,d}$ assigned
 users in arm $v$ on assignment date $d$,
 
-$$
+```math
 p_{v,d}=\frac{x_{v,d}}{n_{v,d}}.
-$$
+```
 
 The early/late novelty split is taken at the median assignment date
 $d_{50}$, with early defined as $d\le d_{50}$.
